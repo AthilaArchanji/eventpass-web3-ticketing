@@ -1,0 +1,16 @@
+{
+  "name": "event-ticketing-dapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DApp simples de gestão de eventos e bilheteria digital",
+  "scripts": {
+    "test": "hardhat test",
+    "compile": "hardhat compile",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.22.17"
+  }
+}

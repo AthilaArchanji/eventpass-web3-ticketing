@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10172a">
+    <title>Ingressos Web3 | EventPass</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="EventPass início"><span class="brand-mark">E</span> eventpass</a>
+      <div class="wallet-area">
+        <span id="network-status" class="network-status"><span class="status-dot"></span> Sepolia</span>
+        <button id="connect-wallet" class="button button-outline" type="button">Conectar Carteira (MetaMask)</button>
+        <span id="wallet-address" class="wallet-address">Carteira desconectada</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> BILHETERIA DIGITAL NA BLOCKCHAIN</p>
+          <h1>Seus momentos.<br><span>Seu ingresso.</span></h1>
+          <p class="hero-description">Descubra eventos, garanta seu lugar e entre com a confiança de um ingresso validado na blockchain.</p>
+          <a class="button button-primary hero-cta" href="#events">Explorar eventos <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="ticket-illustration">
+            <div class="ticket-top"><span class="ticket-label">ADMIT ONE</span><span class="ticket-symbol">✳</span></div>
+            <div class="ticket-divider"></div>
+            <div class="ticket-bottom"><span>EVENT<br>PASS</span><span class="ticket-code">EP<br>2025</span></div>
+          </div>
+          <span class="art-caption">ACESSO VERIFICADO · ON-CHAIN</span>
+        </div>
+      </section>
+
+      <section class="section" id="events">
+        <div class="section-heading">
+          <div><p class="eyebrow">AO VIVO NA SEPOLIA</p><h2>Eventos em destaque</h2></div>
+          <button id="refresh-events" class="text-button" type="button">Atualizar lista <span aria-hidden="true">↻</span></button>
+        </div>
+        <div id="events-list" class="events-grid">
+          <div class="empty-state">Conecte-se à rede Sepolia para carregar os eventos.</div>
+        </div>
+      </section>
+
+      <section class="tools-grid">
+        <article class="panel" id="create-event">
+          <div class="panel-heading"><span class="panel-icon">✳</span><div><p class="eyebrow">PARA ORGANIZADORES</p><h2>Criar um evento</h2></div></div>
+          <p class="panel-description">Publique seu evento e disponibilize ingressos diretamente na blockchain.</p>
+          <form id="create-event-form" class="form-grid">
+            <label class="full-width">Nome do evento<input id="event-name" name="name" type="text" maxlength="100" placeholder="Ex.: Web3 Summit 2025" required></label>
+            <label>Preço por ingresso (ETH)<input id="ticket-price" name="price" type="number" min="0" step="any" placeholder="0.05" required></label>
+            <label>Lotação máxima<input id="ticket-capacity" name="capacity" type="number" min="1" step="1" placeholder="150" required></label>
+            <label class="full-width">Limite de ingressos por carteira<input id="ticket-limit" name="limit" type="number" min="1" step="1" placeholder="2" required></label>
+            <button class="button button-primary full-width" type="submit">Publicar evento <span aria-hidden="true">↗</span></button>
+          </form>
+        </article>
+
+        <article class="panel" id="check-in">
+          <div class="panel-heading"><span class="panel-icon panel-icon-violet">✓</span><div><p class="eyebrow">ACESSO DO ORGANIZADOR</p><h2>Portaria & check-in</h2></div></div>
+          <p class="panel-description">Valide ingressos e controle as vendas do seu evento.</p>
+          <form id="admin-form" class="form-grid">
+            <label class="full-width">Endereço do contrato do evento<input id="admin-event-address" name="eventAddress" type="text" placeholder="0x..." required></label>
+            <label class="full-width">Carteira do participante<input id="attendee-address" name="attendeeAddress" type="text" placeholder="0x..."></label>
+            <button class="button button-primary full-width" type="submit">Validar ingresso (check-in) <span aria-hidden="true">✓</span></button>
+            <button id="toggle-pause" class="button button-outline full-width" type="button">Pausar / retomar vendas</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="activity-section">
+        <div class="section-heading"><div><p class="eyebrow">ATIVIDADE ON-CHAIN</p><h2>Feed em tempo real</h2></div><span class="live-pill"><span class="status-dot"></span> AO VIVO</span></div>
+        <div id="activity-feed" class="activity-feed" aria-live="polite">
+          <p class="feed-empty">As criações, compras e validações aparecerão aqui.</p>
+        </div>
+      </section>
+    </main>
+    <footer><span class="brand"><span class="brand-mark">E</span> eventpass</span><span>Ingressos digitais, verificados na blockchain.</span></footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
