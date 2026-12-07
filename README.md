@@ -50,6 +50,14 @@ python -m http.server 8000 --directory frontend
 
 Abra a URL indicada pelo servidor. O frontend usa `ethers.js` v6 por CDN e não deve ser aberto via `file://`.
 
+## Publicação para apresentação
+
+O frontend estático é publicado no GitHub Pages pelo workflow `Deploy frontend to GitHub Pages` sempre que há alterações em `frontend/` na branch `main`. Após a conclusão do workflow, acesse:
+
+https://athilarchanji.github.io/eventpass-web3-ticketing/
+
+O workflow também pode ser iniciado manualmente em **Actions → Deploy frontend to GitHub Pages → Run workflow**.
+
 ## Utilização
 
 - **Criar evento:** conecte a carteira organizadora e preencha nome, preço em ETH, capacidade e limite por carteira.
