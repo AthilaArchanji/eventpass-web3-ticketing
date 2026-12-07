@@ -56,7 +56,7 @@ O frontend estático é publicado no GitHub Pages pelo workflow `Deploy frontend
 
 https://athilarchanji.github.io/eventpass-web3-ticketing/
 
-O workflow também pode ser iniciado manualmente em **Actions → Deploy frontend to GitHub Pages → Run workflow**.
+Na primeira publicação, habilite o Pages em **Settings → Pages → Build and deployment → Source → GitHub Actions**. Depois, inicie o workflow em **Actions → Deploy frontend to GitHub Pages → Run workflow**. As próximas alterações em `frontend/` na branch `main` serão publicadas automaticamente.
 
 ## Utilização
 
